@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="header">
+    <text class="title">技能变现</text>
+    <text class="subtitle">将你的技能转化为收入</text>
+  </view>
+  
+  <view class="skills-section">
+    <text class="section-title">热门技能</text>
+    <view class="skills-grid">
+      <view 
+        wx:for="{{skills}}" 
+        wx:key="id"
+        class="skill-card"
+        data-id="{{item.id}}"
+        bindtap="offerService"
+      >
+        <image class="skill-image" src="{{item.image}}" mode="aspectFit"></image>
+        <text class="skill-name">{{item.name}}</text>
+        <text class="skill-desc">{{item.desc}}</text>
+        <view class="skill-meta">
+          <text class="skill-price">{{item.price}}</text>
+          <text class="skill-demand" style="{{item.demand === '高' ? 'color: #ff4d4f;' : 'color: #1890ff;'}}">{{item.demand}}需求</text>
+        </view>
+        <button class="offer-btn">提供服务</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="orders-section">
+    <text class="section-title">待接订单</text>
+    <view class="orders-list">
+      <view 
+        wx:for="{{orders}}" 
+        wx:key="id"
+        class="order-item"
+        data-id="{{item.id}}"
+        bindtap="acceptOrder"
+      >
+        <view class="order-info">
+          <text class="order-client">{{item.client}}</text>
+          <text class="order-skill">{{item.skill}}</text>
+          <view class="order-meta">
+            <text class="order-price">{{item.price}}</text>
+            <text class="order-deadline">{{item.deadline}}</text>
+          </view>
+        </view>
+        <view class="order-status">
+          <text class="status-text" style="{{item.status === '待接单' ? 'background-color: #1890ff;' : 'background-color: #52c41a;'}}">{{item.status}}</text>
+          <button wx:if="{{item.status === '待接单'}}" class="accept-btn">接受订单</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

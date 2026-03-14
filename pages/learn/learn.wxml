@@ -1,0 +1,89 @@
+<view class="container">
+  <view class="header">
+    <text class="title">学习中心</text>
+    <text class="subtitle">掌握数字时代必备技能</text>
+  </view>
+  
+  <view class="category-tabs">
+    <scroll-view scroll-x="true" enable-flex="true" class="tabs-scroll">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        class="category-tab"
+        data-category="{{item.id}}"
+        bindtap="switchCategory"
+        style="{{activeCategory === item.id ? 'background-color: var(--primary-color); color: white;' : ''}}"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+  
+  <view class="course-list">
+    <view 
+      wx:for="{{courses}}" 
+      wx:key="id"
+      class="course-item"
+      data-id="{{item.id}}"
+      bindtap="goToCourse"
+      wx:if="{{activeCategory === 'all' || item.category === activeCategory}}"
+    >
+      <image class="course-image" src="{{item.image}}" mode="aspectFit"></image>
+      <view class="course-info">
+        <text class="course-title">{{item.title}}</text>
+        <text class="course-desc">{{item.desc}}</text>
+        <view class="course-meta">
+          <text class="course-duration">{{item.duration}}</text>
+          <text class="course-level">{{item.level}}</text>
+        </view>
+        <view class="course-stats">
+          <view class="stat">
+            <text class="stat-icon">👥</text>
+            <text class="stat-text">{{item.students}}人学习</text>
+          </view>
+          <view class="stat">
+            <text class="stat-icon">⭐</text>
+            <text class="stat-text">{{item.rating}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="recommended-section">
+    <text class="section-title">推荐学习路径</text>
+    <view class="path-card">
+      <text class="path-title">数字营销专家</text>
+      <text class="path-desc">从基础到高级的数字营销技能</text>
+      <view class="path-courses">
+        <text class="path-course">数字营销实战 → AI内容创作 → 直播带货技巧</text>
+      </view>
+      <view class="path-stats">
+        <text class="path-duration">总时长: 35小时</text>
+        <text class="path-students">3200人已学习</text>
+      </view>
+    </view>
+    <view class="path-card">
+      <text class="path-title">AR技术应用</text>
+      <text class="path-desc">AR开发与企业应用</text>
+      <view class="path-courses">
+        <text class="path-course">AR基础入门 → AR企业应用 → AR游戏开发</text>
+      </view>
+      <view class="path-stats">
+        <text class="path-duration">总时长: 36小时</text>
+        <text class="path-students">2650人已学习</text>
+      </view>
+    </view>
+    <view class="path-card">
+      <text class="path-title">AI创意设计</text>
+      <text class="path-desc">AI工具在创意领域的应用</text>
+      <view class="path-courses">
+        <text class="path-course">AI绘画与设计 → 数字人克隆技术 → 3D建模与渲染</text>
+      </view>
+      <view class="path-stats">
+        <text class="path-duration">总时长: 33小时</text>
+        <text class="path-students">3120人已学习</text>
+      </view>
+    </view>
+  </view>
+</view>

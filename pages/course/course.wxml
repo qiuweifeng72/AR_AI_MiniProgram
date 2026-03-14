@@ -1,0 +1,96 @@
+<view class="container">
+  <!-- 课程封面 -->
+  <view class="course-header">
+    <image class="course-image" src="{{course.image}}" mode="aspectFit"></image>
+    <view class="course-info">
+      <text class="course-title">{{course.title}}</text>
+      <text class="course-desc">{{course.desc}}</text>
+      <view class="course-meta">
+        <view class="meta-item">
+          <text class="meta-icon">⏱️</text>
+          <text class="meta-text">{{course.duration}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-icon">🎯</text>
+          <text class="meta-text">{{course.level}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-icon">👥</text>
+          <text class="meta-text">{{course.students}}人学习</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-icon">⭐</text>
+          <text class="meta-text">{{course.rating}}</text>
+        </view>
+      </view>
+      <view class="course-actions">
+        <button wx:if="{{!isEnrolled}}" class="enroll-btn" bindtap="enrollCourse">立即报名</button>
+        <button wx:else class="share-btn" bindtap="shareCourse">分享课程</button>
+        <button class="rate-btn" bindtap="rateCourse">评分</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-section" wx:if="{{isEnrolled}}">
+    <view class="progress-header">
+      <text class="progress-title">学习进度</text>
+      <text class="progress-percent">{{progress}}%</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progress}}%"></view>
+    </view>
+  </view>
+
+  <!-- 讲师信息 -->
+  <view class="instructor-section">
+    <text class="section-title">讲师信息</text>
+    <view class="instructor-card">
+      <image class="instructor-avatar" src="{{course.instructorAvatar}}" mode="aspectFit"></image>
+      <view class="instructor-info">
+        <text class="instructor-name">{{course.instructor}}</text>
+        <text class="instructor-title">{{course.instructorTitle}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程章节 -->
+  <view class="chapters-section">
+    <text class="section-title">课程章节</text>
+    <view class="chapters-list">
+      <view 
+        wx:for="{{course.chapters}}" 
+        wx:key="id"
+        class="chapter-item"
+        data-id="{{item.id}}"
+        bindtap="startLearning"
+      >
+        <view class="chapter-info">
+          <text class="chapter-title">{{item.title}}</text>
+          <text class="chapter-duration">{{item.duration}}</text>
+        </view>
+        <view class="chapter-status">
+          <text wx:if="{{item.completed}}" class="status-completed">✓</text>
+          <text wx:else class="status-pending">▶</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程详情 -->
+  <view class="details-section">
+    <text class="section-title">课程详情</text>
+    <view class="detail-item">
+      <text class="detail-label">课程介绍</text>
+      <text class="detail-content">{{course.description}}</text>
+    </view>
+    <view class="detail-item">
+      <text class="detail-label">学习要求</text>
+      <text class="detail-content">{{course.requirements}}</text>
+    </view>
+    <view class="detail-item">
+      <text class="detail-label">学习收获</text>
+      <text class="detail-content">{{course.benefits}}</text>
+    </view>
+  </view>
+</view>

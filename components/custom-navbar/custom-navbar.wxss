@@ -1,0 +1,70 @@
+.custom-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.status-bar {
+  width: 100%;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0 20rpx;
+}
+
+.nav-bar-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.back-btn {
+  padding: 10rpx;
+  margin-left: 10rpx;
+}
+
+.back-btn .icon {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.nav-bar-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  max-width: 400rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-bar-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.home-btn {
+  padding: 10rpx;
+  margin-right: 10rpx;
+}
+
+.home-btn .icon {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.custom-navbar-placeholder {
+  width: 100%;
+}

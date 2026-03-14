@@ -1,0 +1,12 @@
+<view class="card card-{{shadow}} card-{{padding}}">
+  <view class="card-header" wx:if="{{title}}">
+    <text class="card-title">{{title}}</text>
+    <text class="card-extra" wx:if="{{extra}}" bindtap="handleExtraClick">{{extra}}</text>
+  </view>
+  <view class="card-body">
+    <slot name="content"></slot>
+  </view>
+  <view class="card-footer" wx:if="{{true}}">
+    <slot name="footer"></slot>
+  </view>
+</view>

@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="header">
+    <text class="title">创业孵化</text>
+    <text class="subtitle">将创意转化为现实</text>
+  </view>
+  
+  <view class="projects-section">
+    <text class="section-title">创业项目</text>
+    <view class="projects-grid">
+      <view 
+        wx:for="{{projects}}" 
+        wx:key="id"
+        class="project-card"
+        data-id="{{item.id}}"
+        bindtap="viewProject"
+      >
+        <image class="project-image" src="{{item.image}}" mode="aspectFit"></image>
+        <text class="project-name">{{item.name}}</text>
+        <text class="project-desc">{{item.desc}}</text>
+        <view class="project-meta">
+          <text class="project-team">{{item.team}}</text>
+          <text class="project-stage">{{item.stage}}</text>
+        </view>
+        <text class="project-funding">{{item.funding}}</text>
+        <button class="view-btn">查看详情</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="mentors-section">
+    <text class="section-title">创业导师</text>
+    <view class="mentors-list">
+      <view 
+        wx:for="{{mentors}}" 
+        wx:key="id"
+        class="mentor-item"
+        data-id="{{item.id}}"
+        bindtap="contactMentor"
+      >
+        <image class="mentor-avatar" src="{{item.image}}" mode="aspectFit"></image>
+        <view class="mentor-info">
+          <text class="mentor-name">{{item.name}}</text>
+          <text class="mentor-title">{{item.title}}</text>
+          <text class="mentor-expertise">{{item.expertise}}</text>
+        </view>
+        <button class="contact-btn">联系导师</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="resources-section">
+    <text class="section-title">创业资源</text>
+    <view class="resources-list">
+      <view 
+        wx:for="{{resources}}" 
+        wx:key="id"
+        class="resource-item"
+        data-id="{{item.id}}"
+        bindtap="applyResource"
+      >
+        <text class="resource-name">{{item.name}}</text>
+        <text class="resource-desc">{{item.desc}}</text>
+        <text class="resource-available">{{item.available}}</text>
+        <button class="apply-btn">申请</button>
+      </view>
+    </view>
+  </view>
+</view>

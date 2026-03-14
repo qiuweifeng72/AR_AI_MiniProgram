@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/learn/learn",
+    "pages/course/course",
+    "pages/practice/practice",
+    "pages/career/career",
+    "pages/plan/plan",
+    "pages/social/social",
+    "pages/profile/profile",
+    "pages/enterprise/enterprise",
+    "pages/reward/reward",
+    "pages/live/live",
+    "pages/video/video",
+    "pages/skills/skills",
+    "pages/incubator/incubator",
+    "pages/competition/competition"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "AI数字实训基地",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "backgroundColor": "#ffffff",
+    "selectedColor": "#1890ff",
+    "color": "#999999",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home_active.png"
+      },
+      {
+        "pagePath": "pages/learn/learn",
+        "text": "学习",
+        "iconPath": "assets/icons/learn.png",
+        "selectedIconPath": "assets/icons/learn_active.png"
+      },
+      {
+        "pagePath": "pages/practice/practice",
+        "text": "实践",
+        "iconPath": "assets/icons/practice.png",
+        "selectedIconPath": "assets/icons/practice_active.png"
+      },
+      {
+        "pagePath": "pages/enterprise/enterprise",
+        "text": "企业",
+        "iconPath": "assets/icons/enterprise.png",
+        "selectedIconPath": "assets/icons/enterprise_active.png"
+      },
+      {
+        "pagePath": "pages/social/social",
+        "text": "互动",
+        "iconPath": "assets/icons/social.png",
+        "selectedIconPath": "assets/icons/social_active.png"
+      }
+    ]
+  }
+}

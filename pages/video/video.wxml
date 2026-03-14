@@ -1,0 +1,41 @@
+<view class="video-container">
+  <view class="page-header">
+    <text class="page-title">视频学习</text>
+    <text class="page-subtitle">精选教学视频，随时随地学习</text>
+  </view>
+
+  <!-- 当前播放视频 -->
+  <view wx:if="{{isPlaying && currentVideo}}" class="player-section">
+    <video
+      class="video-player"
+      src="{{currentVideo.url}}"
+      title="{{currentVideo.title}}"
+      autoplay
+      controls
+      show-fullscreen-btn
+      show-play-btn
+      show-center-play-btn
+      enable-progress-gesture
+    ></video>
+    <view class="player-info">
+      <text class="player-title">{{currentVideo.title}}</text>
+      <text class="player-desc">{{currentVideo.desc}}</text>
+    </view>
+    <button class="close-btn" bindtap="closeVideo">关闭播放</button>
+  </view>
+
+  <view class="section-title">全部视频</view>
+  <view class="video-list">
+    <view class="video-item" wx:for="{{videos}}" wx:key="id" data-id="{{item.id}}" bindtap="playVideo">
+      <view class="video-cover">
+        <image src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="play-icon">▶</view>
+        <view class="duration">{{item.duration}}</view>
+      </view>
+      <view class="video-info">
+        <view class="video-title">{{item.title}}</view>
+        <view class="video-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+</view>

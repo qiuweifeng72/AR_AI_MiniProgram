@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="header">
+    <text class="title">企业服务中心</text>
+    <text class="subtitle">连接学生与企业的桥梁</text>
+  </view>
+  
+  <view class="module-list">
+    <view 
+      wx:for="{{enterpriseModules}}" 
+      wx:key="id"
+      class="module-item"
+      data-url="{{item.url}}"
+      bindtap="navigateToModule"
+    >
+      <image class="module-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      <view class="module-content">
+        <text class="module-title">{{item.title}}</text>
+        <text class="module-desc">{{item.desc}}</text>
+      </view>
+      <image class="arrow" src="https://via.placeholder.com/400/300/1890ff/ffffff?text=simple%20right%20arrow%20icon&image_size=square" mode="aspectFit"></image>
+    </view>
+  </view>
+  
+  <view class="feature-section">
+    <text class="section-title">核心功能</text>
+    <view class="feature-grid">
+      <view class="feature-item">
+        <text class="feature-icon">🎥</text>
+        <text class="feature-text">直播带货</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📱</text>
+        <text class="feature-text">短视频制作</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">💡</text>
+        <text class="feature-text">创意设计</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🏆</text>
+        <text class="feature-text">技能认证</text>
+      </view>
+    </view>
+  </view>
+</view>

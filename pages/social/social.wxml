@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="header">
+    <text class="title">互动社区</text>
+    <text class="subtitle">分享知识，交流经验</text>
+  </view>
+  
+  <view class="post-create">
+    <input 
+      class="post-input" 
+      placeholder="分享你的学习心得或问题..." 
+      value="{{newPostContent}}"
+      bindinput="bindNewPostContent"
+    />
+    <button class="post-btn" bindtap="createPost">发布</button>
+  </view>
+  
+  <view class="posts-list">
+    <view 
+      wx:for="{{posts}}" 
+      wx:key="id"
+      class="post-item"
+    >
+      <view class="post-header">
+        <image class="user-avatar" src="{{item.avatar}}" mode="aspectFit"></image>
+        <view class="user-info">
+          <text class="user-name">{{item.user}}</text>
+          <text class="post-time">{{item.time}}</text>
+        </view>
+      </view>
+      <text class="post-content">{{item.content}}</text>
+      <view wx:if="{{item.images}}" class="post-images">
+        <image 
+          wx:for="{{item.images}}" 
+          wx:for-item="imgSrc"
+          wx:key="*this" 
+          class="post-image" 
+          src="{{imgSrc}}" 
+          mode="aspectFit"
+        ></image>
+      </view>
+      <view wx:if="{{item.tags}}" class="post-tags">
+        <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag">{{tag}}</text>
+      </view>
+      <view class="post-actions">
+        <view class="action-item" bindtap="likePost" data-id="{{item.id}}">
+          <text class="action-icon">❤️</text>
+          <text class="action-text">{{item.likes}}</text>
+        </view>
+        <view class="action-item" bindtap="showComments" data-id="{{item.id}}">
+          <text class="action-icon">💬</text>
+          <text class="action-text">{{item.comments}}</text>
+        </view>
+      </view>
+      <view wx:if="{{currentPostId == item.id && showCommentInput}}" class="comment-section">
+        <view wx:if="{{comments[item.id]}}" class="comments-list">
+          <view wx:for="{{comments[item.id]}}" wx:for-item="comment" wx:key="id" class="comment-item">
+            <text class="comment-user">{{comment.user}}:</text>
+            <text class="comment-content">{{comment.content}}</text>
+          </view>
+        </view>
+        <input 
+          class="comment-input" 
+          placeholder="写下你的评论..." 
+          bindconfirm="postComment"
+        />
+      </view>
+    </view>
+  </view>
+</view>

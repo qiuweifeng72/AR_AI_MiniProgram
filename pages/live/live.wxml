@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="header">
+    <text class="title">直播带货中心</text>
+    <text class="subtitle">成为企业产品推荐官</text>
+  </view>
+  
+  <view class="start-live-btn">
+    <button bindtap="startLive" class="btn">开始直播</button>
+  </view>
+  
+  <view class="live-section">
+    <text class="section-title">热门直播间</text>
+    <view class="live-list">
+      <view 
+        wx:for="{{liveRooms}}" 
+        wx:key="id"
+        class="live-item"
+        data-id="{{item.id}}"
+        bindtap="enterLiveRoom"
+      >
+        <image class="live-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="live-info">
+          <text class="live-title">{{item.title}}</text>
+          <text class="live-desc">{{item.desc}}</text>
+          <view class="live-status">
+            <text wx:if="{{item.status == 'live'}}" class="status-live">直播中</text>
+            <text wx:else class="status-upcoming">即将开始</text>
+            <text class="viewer-count">{{item.viewerCount}}人观看</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="product-section">
+    <text class="section-title">推荐产品</text>
+    <view class="product-list">
+      <view 
+        wx:for="{{products}}" 
+        wx:key="id"
+        class="product-item"
+      >
+        <image class="product-image" src="{{item.image}}" mode="aspectFit"></image>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-price">¥{{item.price}}</view>
+          <text class="product-sales">已售{{item.sales}}件</text>
+          <button 
+            class="buy-btn"
+            data-id="{{item.id}}"
+            bindtap="buyProduct"
+          >
+            立即购买
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

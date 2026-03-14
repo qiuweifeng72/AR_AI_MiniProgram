@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="header">
+    <text class="title">奖励中心</text>
+    <text class="subtitle">学习兑换，技能认证</text>
+  </view>
+  
+  <view class="user-stats">
+    <view class="stat-item">
+      <text class="stat-value">{{userPoints}}</text>
+      <text class="stat-label">积分</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{learningHours}}</text>
+      <text class="stat-label">学习时长(小时)</text>
+    </view>
+  </view>
+  
+  <view class="rewards-section">
+    <text class="section-title">积分兑换</text>
+    <view class="rewards-list">
+      <view 
+        wx:for="{{rewards}}" 
+        wx:key="id"
+        class="reward-item"
+      >
+        <image class="reward-image" src="{{item.image}}" mode="aspectFit"></image>
+        <view class="reward-info">
+          <text class="reward-name">{{item.name}}</text>
+          <text class="reward-points">需要{{item.points}}积分</text>
+          <button 
+            class="exchange-btn"
+            data-id="{{item.id}}"
+            bindtap="exchangeReward"
+          >
+            立即兑换
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="certificates-section">
+    <text class="section-title">技能认证</text>
+    <view class="certificates-list">
+      <view 
+        wx:for="{{certificates}}" 
+        wx:key="id"
+        class="certificate-item"
+      >
+        <image class="certificate-image" src="{{item.image}}" mode="aspectFit"></image>
+        <view class="certificate-info">
+          <text class="certificate-name">{{item.name}}</text>
+          <text class="certificate-hours">需要{{item.hours}}小时学习</text>
+          <view wx:if="{{item.status == 'completed'}}" class="certificate-status completed">
+            <button 
+              class="claim-btn"
+              data-id="{{item.id}}"
+              bindtap="claimCertificate"
+            >
+              领取证书
+            </button>
+          </view>
+          <view wx:elif="{{item.status == 'in_progress'}}" class="certificate-status in-progress">
+            <text class="status-text">进行中</text>
+          </view>
+          <view wx:else class="certificate-status locked">
+            <text class="status-text">未解锁</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

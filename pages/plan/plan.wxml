@@ -1,0 +1,76 @@
+<view class="container">
+  <view class="header">
+    <text class="title">学习计划</text>
+    <text class="subtitle">规划你的成长路径</text>
+  </view>
+
+  <!-- 里程碑 -->
+  <view class="milestone-section">
+    <text class="section-title">成就里程碑</text>
+    <scroll-view scroll-x="true" enable-flex="true" class="milestone-scroll">
+      <view
+        wx:for="{{milestones}}"
+        wx:key="id"
+        class="milestone-item {{item.achieved ? 'achieved' : 'locked'}}"
+      >
+        <text class="milestone-icon">{{item.achieved ? '🏆' : '🔒'}}</text>
+        <text class="milestone-title">{{item.title}}</text>
+        <text class="milestone-points">+{{item.points}}积分</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 学习路径 -->
+  <view class="plans-section">
+    <text class="section-title">推荐学习路径</text>
+    <view
+      wx:for="{{learningPlans}}"
+      wx:key="id"
+      class="plan-card"
+    >
+      <view class="plan-header">
+        <view class="plan-title-row">
+          <text class="plan-title">{{item.title}}</text>
+          <text class="plan-weeks">{{item.totalWeeks}}周</text>
+        </view>
+        <text class="plan-desc">{{item.desc}}</text>
+      </view>
+
+      <!-- 进度条 -->
+      <view class="progress-row">
+        <view class="progress-bar-bg">
+          <view class="progress-bar-fill" style="width: {{item.progress}}%"></view>
+        </view>
+        <text class="progress-text">{{item.progress}}%</text>
+      </view>
+
+      <!-- 课程列表 -->
+      <view class="course-steps">
+        <view
+          wx:for="{{item.courses}}"
+          wx:for-item="course"
+          wx:key="id"
+          class="course-step {{course.status}}"
+        >
+          <view class="step-dot">
+            <text wx:if="{{course.status === 'completed'}}">✓</text>
+            <text wx:elif="{{course.status === 'in_progress'}}">▶</text>
+            <text wx:else>○</text>
+          </view>
+          <view class="step-info">
+            <text class="step-name">{{course.name}}</text>
+            <text class="step-week">{{course.week}}</text>
+          </view>
+        </view>
+      </view>
+
+      <button
+        class="enroll-btn"
+        data-id="{{item.id}}"
+        bindtap="enrollPlan"
+      >
+        {{item.progress > 0 ? '继续学习' : '加入计划'}}
+      </button>
+    </view>
+  </view>
+</view>

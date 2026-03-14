@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="header">
+    <text class="title">技能大赛</text>
+    <text class="subtitle">展示技能，走向国际</text>
+  </view>
+  
+  <view class="competitions-section">
+    <text class="section-title">热门比赛</text>
+    <view class="competitions-grid">
+      <view 
+        wx:for="{{competitions}}" 
+        wx:key="id"
+        class="competition-card"
+        data-id="{{item.id}}"
+        bindtap="viewCompetition"
+      >
+        <image class="competition-image" src="{{item.image}}" mode="aspectFit"></image>
+        <text class="competition-name">{{item.name}}</text>
+        <text class="competition-desc">{{item.desc}}</text>
+        <view class="competition-meta">
+          <text class="competition-level">{{item.level}}</text>
+          <text class="competition-status" style="{{item.status === '报名中' ? 'background-color: #1890ff;' : 'background-color: #52c41a;'}}">{{item.status}}</text>
+        </view>
+        <view class="competition-info">
+          <text class="competition-deadline">截止日期: {{item.deadline}}</text>
+          <text class="competition-reward">{{item.reward}}</text>
+        </view>
+        <button wx:if="{{item.status === '报名中'}}" class="register-btn" data-id="{{item.id}}" bindtap="registerCompetition">立即报名</button>
+        <button wx:else class="register-btn disabled" disabled>即将开始</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="international-section">
+    <text class="section-title">国际合作机会</text>
+    <view class="opportunities-list">
+      <view 
+        wx:for="{{internationalOpportunities}}" 
+        wx:key="id"
+        class="opportunity-item"
+        data-id="{{item.id}}"
+        bindtap="applyOpportunity"
+      >
+        <view class="opportunity-info">
+          <text class="opportunity-name">{{item.name}}</text>
+          <text class="opportunity-desc">{{item.desc}}</text>
+          <view class="opportunity-meta">
+            <text class="opportunity-country">{{item.country}}</text>
+            <text class="opportunity-budget">{{item.budget}}</text>
+          </view>
+          <text class="opportunity-requirements">{{item.requirements}}</text>
+        </view>
+        <button class="apply-btn">申请</button>
+      </view>
+    </view>
+  </view>
+</view>

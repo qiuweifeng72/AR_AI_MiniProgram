@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="user-section">
+    <view wx:if="{{hasUserInfo}}" class="user-info">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFit"></image>
+      <view class="user-details">
+        <text class="username">{{userInfo.nickName}}</text>
+        <text class="user-desc">数字时代的探索者</text>
+      </view>
+      <button bindtap="logout" class="logout-btn">退出登录</button>
+    </view>
+    <view wx:else class="login-section">
+      <image class="default-avatar" src="https://via.placeholder.com/400/300/1890ff/ffffff?text=default%20user%20avatar%20icon&image_size=square" mode="aspectFit"></image>
+      <text class="login-text">登录以获取完整功能</text>
+      <button bindtap="getUserProfile" class="login-btn">登录/注册</button>
+    </view>
+  </view>
+  
+  <view class="stats-section">
+    <view class="stat-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{userStats.learningHours}}</text>
+        <text class="stat-label">学习时长</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{userStats.completedCourses}}</text>
+        <text class="stat-label">已学课程</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{userStats.earnedCertificates}}</text>
+        <text class="stat-label">获得证书</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{userStats.points}}</text>
+        <text class="stat-label">积分</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="menu-section">
+    <text class="menu-title">我的功能</text>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="navigateToReward">
+        <text class="menu-icon">🏆</text>
+        <text class="menu-text">奖励中心</text>
+        <image class="menu-arrow" src="https://via.placeholder.com/400/300/1890ff/ffffff?text=simple%20right%20arrow%20icon&image_size=square" mode="aspectFit"></image>
+      </view>
+      <view class="menu-item">
+        <text class="menu-icon">📚</text>
+        <text class="menu-text">我的课程</text>
+        <image class="menu-arrow" src="https://via.placeholder.com/400/300/1890ff/ffffff?text=simple%20right%20arrow%20icon&image_size=square" mode="aspectFit"></image>
+      </view>
+      <view class="menu-item">
+        <text class="menu-icon">📋</text>
+        <text class="menu-text">我的证书</text>
+        <image class="menu-arrow" src="https://via.placeholder.com/400/300/1890ff/ffffff?text=simple%20right%20arrow%20icon&image_size=square" mode="aspectFit"></image>
+      </view>
+      <view class="menu-item">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <image class="menu-arrow" src="https://via.placeholder.com/400/300/1890ff/ffffff?text=simple%20right%20arrow%20icon&image_size=square" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+</view>

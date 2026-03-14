@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="header">
+    <text class="title">实践中心</text>
+    <text class="subtitle">将理论知识转化为实际技能</text>
+  </view>
+  
+  <view class="ar-section">
+    <text class="section-title">AR功能体验</text>
+    <view class="ar-list">
+      <view 
+        wx:for="{{arFeatures}}" 
+        wx:key="id"
+        class="ar-item"
+        data-id="{{item.id}}"
+        bindtap="startARFeature"
+      >
+        <image class="ar-image" src="{{item.image}}" mode="aspectFit"></image>
+        <view class="ar-info">
+          <text class="ar-title">{{item.title}}</text>
+          <text class="ar-desc">{{item.desc}}</text>
+          <text class="ar-difficulty">{{item.difficulty}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="task-section">
+    <text class="section-title">企业任务</text>
+    <view class="task-list">
+      <view 
+        wx:for="{{enterpriseTasks}}" 
+        wx:key="id"
+        class="task-item"
+        data-id="{{item.id}}"
+        bindtap="takeTask"
+      >
+        <view class="task-info">
+          <text class="task-title">{{item.title}}</text>
+          <text class="task-desc">{{item.desc}}</text>
+        </view>
+        <view class="task-reward">
+          <text class="reward-text">{{item.reward}}</text>
+          <button class="take-btn">接受任务</button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="project-section">
+    <text class="section-title">学生项目</text>
+    <view class="project-list">
+      <view 
+        wx:for="{{studentProjects}}" 
+        wx:key="id"
+        class="project-item"
+        data-id="{{item.id}}"
+        bindtap="joinProject"
+      >
+        <view class="project-info">
+          <text class="project-title">{{item.title}}</text>
+          <text class="project-desc">{{item.desc}}</text>
+          <view class="project-meta">
+            <text class="project-members">{{item.members}}人参与</text>
+            <text class="project-progress">进度: {{item.progress}}</text>
+          </view>
+        </view>
+        <button class="join-btn">加入项目</button>
+      </view>
+    </view>
+  </view>
+</view>

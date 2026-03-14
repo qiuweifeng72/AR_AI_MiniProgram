@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="header">
+    <text class="title">职业中心</text>
+    <text class="subtitle">开启你的数字时代职业之旅</text>
+  </view>
+  
+  <view class="job-section">
+    <text class="section-title">就业机会</text>
+    <view class="job-list">
+      <view 
+        wx:for="{{jobOpportunities}}" 
+        wx:key="id"
+        class="job-item"
+        data-id="{{item.id}}"
+        bindtap="applyJob"
+      >
+        <view class="job-info">
+          <text class="job-title">{{item.title}}</text>
+          <text class="job-company">{{item.company}}</text>
+          <view class="job-meta">
+            <text class="job-salary">{{item.salary}}</text>
+            <text class="job-location">{{item.location}}</text>
+          </view>
+          <view class="job-skills">
+            <text wx:for="{{item.skills}}" wx:key="*this" class="skill-tag">{{item}}</text>
+          </view>
+        </view>
+        <button class="apply-btn">申请职位</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="startup-section">
+    <text class="section-title">创业项目</text>
+    <view class="startup-list">
+      <view 
+        wx:for="{{startupPrograms}}" 
+        wx:key="id"
+        class="startup-item"
+        data-id="{{item.id}}"
+        bindtap="joinStartup"
+      >
+        <text class="startup-title">{{item.title}}</text>
+        <text class="startup-desc">{{item.desc}}</text>
+        <text class="startup-funding">{{item.funding}}</text>
+        <view class="startup-support">
+          <text wx:for="{{item.support}}" wx:key="*this" class="support-tag">{{item}}</text>
+        </view>
+        <button class="join-btn">申请加入</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="service-section">
+    <text class="section-title">职业服务</text>
+    <view class="service-grid">
+      <view 
+        wx:for="{{careerServices}}" 
+        wx:key="id"
+        class="service-item"
+        data-id="{{item.id}}"
+        bindtap="useService"
+      >
+        <text class="service-icon">{{item.icon}}</text>
+        <text class="service-title">{{item.title}}</text>
+        <text class="service-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+</view>
